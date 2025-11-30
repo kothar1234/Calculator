@@ -1,0 +1,471 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg,rgb(173, 104, 222),rgb(151, 152, 112));
+}
+
+.calculator {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 200px 24px 30px rgba(159, 204, 25, 0.1);
+  text-align: center;
+}
+
+h1 {
+  background: linear-gradient(120deg, #ff9a9e, #ff758f);
+  -webkit-background-clip: text;
+  color: transparent;
+  font-weight: bold;
+}
+
+input {
+  width: 80%;
+  padding: 10px;
+  margin: 10px 0;
+  border: 21px solid #ffd6e0;
+  border-radius: 10px;
+  font-size: 1rem;
+}
+
+button {
+  background: linear-gradient(120deg, #ff9a9e, #fad0c4);
+  border: none;
+  color: #fff;
+  padding: 10px 20px;
+  margin: 5px;
+  font-size: 1.2rem;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  filter: brightness(1.1);
+}
+
+.color-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: #b07a4a;
+  padding: 8px 15px;
+  border-radius: 10px;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+}
+
+
+/* غيوم نيون ناعمة (سماوي + بنفسجي) */
+body::before,
+body::after {
+  content: "";
+  position: absolute;
+  width: 460px;
+  height: 460px;
+  border-radius: 50%;
+  filter: blur(85px);
+  opacity: 0.92;
+  z-index: 0;
+}
+
+body::before {
+  background: radial-gradient(circle, #22d3ee, transparent 60%);
+  top: -130px;
+  right: -90px;
+}
+
+body::after {
+  background: radial-gradient(circle, #a855f7, transparent 60%);
+  bottom: -160px;
+  left: -120px;
+}
+
+/* زر تغيير الثيم */
+.theme-btn {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(248, 250, 252, 0.25);
+  background: rgba(15, 23, 42, 0.92);
+  color: #f9fafb;
+  font-size: 0.85rem;
+  cursor: pointer;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.9);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 3;
+  transition: transform 0.15s ease, box-shadow 0.15s ease,  0.15s ease;
+}
+
+.theme-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 32px rgba(0,0,0,1);
+}
+
+.theme-btn:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+/* الكالكوليتر */
+.calculator {
+  position: relative;
+  width: min(95vw, 430px);
+  padding: 24px 22px 26px;
+  border-radius: 60px;
+  background: radial-gradient(circle at top left, rgba(15,23,42,0.98), rgba(15,23,42,0.9));
+  box-shadow:
+    0 28px 70px rgb(0, 0, 0),
+    0 0 40px rgba(59,130,246,0.40);
+  z-index: 1;
+  overflow: hidden;
+  animation: float 4.5s ease-in-out infinite alternate,
+             heatPulse 2.4s ease-in-out infinite alternate;
+}
+
+/* إطار نيون متحرك – أزرق + سماوي + بنفسجي */
+.calculator::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 28px;
+  padding: 2px;
+  background: conic-gradient(
+    from 0deg,
+    #22d3ee,
+    #38bdf8,
+    #a855f7,
+    #22d3ee
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  animation: borderSpin 8s linear infinite;
+}
+
+/* لمعة خفيفة فوق */
+.calculator::after {
+  content: "";
+  position: absolute;
+  top: -30%;
+  left: -10%;
+  width: 60%;
+  height: 60%;
+  background: radial-gradient(circle, rgba(248,250,252,0.16), transparent 60%);
+  opacity: 0.7;
+}
+
+/* العنوان */
+.calc-header {
+  text-align: center;
+  margin-bottom: 10px;
+  position: relative;
+  z-index: 2;
+}
+
+.calc-header h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  background: linear-gradient(120deg, #e0f2fe, #ddd6fe, #38bdf8, #a855f7);
+  -webkit-background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 18px rgba(0,0,0,0.9);
+}
+
+/* الـ History */
+.history {
+  height: 22px;
+  margin-bottom: 4px;
+  padding: 0 4px;
+  font-size: 0.85rem;
+  color: rgba(249,250,251,0.7);
+  text-align: right;
+  opacity: 0.8;
+  position: relative;
+  z-index: 2;
+}
+
+/* شاشة العرض */
+.display {
+  position: relative;
+  width: 100%;
+  height: 90px;
+  margin: 4px 0 18px;
+  padding: 12px 14px;
+  border-radius: 20px;
+  background: radial-gradient(circle at top, #020617, #020617);
+  color: #f9f9fb;
+  font-size: 2.4rem;
+  font-weight: 600;
+  text-align: right;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  box-shadow:
+    inset 0 0 22px rgba(15,23,42,1),
+    0 0 18px rgba(0,0,0,0.9);
+  border: 1px solid rgba(59,130,246,0.7);
+  z-index: 2;
+}
+
+/* شاشة تبرق */
+.display.flash {
+  animation: flash 0.25s ease-out;
+}
+
+/* الأزرار */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  position: relative;
+  z-index: 2;
+}
+
+button {
+  border: none;
+  border-radius: 16px;
+  padding: 14px 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+  background: rgba(15,23,42,0.96);
+  color: #e5e7eb;
+  box-shadow:
+    0 12px 26px rgba(0,0,0,0.95);
+  transition:
+    transform 0.1s ease,
+    box-shadow 0.15s ease,
+    filter 0.15s ease;
+}
+
+/* ثانوية */
+.btn-secondary {
+  background: linear-gradient(145deg, #111827, #1f2937);
+  color: #e5e7eb;
+  border: 1px solid rgba(148,163,184,0.6);
+}
+
+/* عمليات – أزرق سماوي ناعم */
+.btn-operator {
+  background: radial-gradient(circle at top left, #38bdf8, #0ea5e9);
+  color: #020617;
+  box-shadow:
+    0 12px 28px rgba(0,0,0,1),
+    0 0 18px rgba(56,189,248,0.8);
+}
+
+/* زر = – بنفسجي ملكي */
+.btn-equal {
+  background: radial-gradient(circle at top left, #a855f7, #6366f1);
+  color: #020617;
+  box-shadow:
+    0 14px 32px rgba(0,0,0,1),
+    0 0 30px rgb(248, 143, 129);
+}
+
+/* 0 عريض */
+.span-2 {
+  grid-column: span 2;
+}
+
+/* hover / active */
+button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow:
+    0 18px 36px rgba(0,0,0,1),
+    0 0 18px rgba(148,163,184,0.6);
+}
+
+.btn-operator:hover {
+  box-shadow:
+    0 20px 40px rgba(0,0,0,1),
+    0 0 26px rgba(56,189,248,0.95);
+}
+
+.btn-equal:hover {
+  box-shadow:
+    0 22px 44px rgba(0,0,0,1),
+    0 0 34px rgba(129,140,248,1);
+}
+
+button:active {
+  transform: translateY(1px) scale(0.97);
+  box-shadow:
+    0 10px 22px rgba(0,0,0,0.95);
+}
+
+/* ====== ثييم كووول إضافي (يبقى نفس فكرة الأزرق/البنفسجي بس شوي أفتح) ====== */
+
+body.cool-theme {
+  background: radial-gradient(circle at top, #020617 0, #020617 40%, #020617 100%);
+  animation: none;
+}
+
+body.cool-theme::before {
+  background: radial-gradient(circle, #38bdf8, transparent 60%);
+}
+
+body.cool-theme::after {
+  background: radial-gradient(circle, #6366f1, transparent 60%);
+}
+
+body.cool-theme .calculator {
+  background: radial-gradient(circle at top left, rgba(15,23,42,0.97), rgba(17,24,39,0.96));
+  box-shadow:
+    0 28px 70px rgba(15,23,42,1),
+    0 0 40px rgba(56,189,248,0.55);
+}
+
+body.cool-theme .calculator::before {
+  background: conic-gradient(
+    from 0deg,
+    #38bdf8,
+    #6366f1,
+    #a855f7,
+    #38bdf8
+  );
+}
+
+body.cool-theme .calc-header h1 {
+  background: linear-gradient(120deg, #bfdbfe, #a5b4fc, #38bdf8, #a855f7);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+body.cool-theme .display {
+  border-color: rgba(129,140,248,0.7);
+}
+
+body.cool-theme .btn-secondary {
+  background: linear-gradient(145deg, #020617, #0f172a);
+  color: #e5e7eb;
+  border-color: rgba(148,163,184,0.7);
+}
+
+body.cool-theme .btn-operator {
+  background: radial-gradient(circle at top left, #38bdf8, #0ea5e9);
+  color: #020617;
+  box-shadow:
+    0 12px 28px rgba(15,23,42,1),
+    0 0 20px rgba(56,189,248,0.9);
+}
+
+body.cool-theme .btn-equal {
+  background: radial-gradient(circle at top left, #a855f7, #6366f1);
+  color: #020617;
+  box-shadow:
+    0 14px 32px rgba(15,23,42,1),
+    0 0 30px rgba(129,140,248,1);
+}
+
+/* ====== أنيميشن ====== */
+
+@keyframes fireMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-6px) scale(1.01);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes borderSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes heatPulse {
+  0% {
+    box-shadow:
+      0 24px 60px rgba(0,0,0,1),
+      0 0 28px rgba(56,189,248,0.4);
+  }
+  50% {
+    box-shadow:
+      0 30px 80px rgba(0,0,0,1),
+      0 0 40px rgba(56,189,248,0.85);
+  }
+  100% {
+    box-shadow:
+      0 24px 60px rgba(0,0,0,1),
+      0 0 28px rgba(56,189,248,0.4);
+  }
+}
+
+@keyframes flash {
+  0% {
+    box-shadow:
+      inset 0 0 26px rgba(15,23,42,1),
+      0 0 26px rgba(248,250,252,0.35);
+    border-color: rgba(191,219,254,0.9);
+  }
+  100% {
+    box-shadow:
+      inset 0 0 22px rgba(15,23,42,1),
+      0 0 18px rgba(0,0,0,0.9);
+    border-color: rgba(59,130,246,0.7);
+  }
+}
+
+/* موبايل */
+@media (max-width: 480px) {
+  .calculator {
+    padding: 20px 18px 22px;
+    border-radius: 22px;
+  }
+
+  .calc-header h1 {
+    font-size: 2rem;
+  }
+
+  .display {
+    height: 80px;
+    font-size: 2.1rem;
+  }
+
+  button {
+    font-size: 1.1rem;
+    padding: 12px 0;
+  }
+}
